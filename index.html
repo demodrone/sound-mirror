@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -46,6 +46,42 @@
     .container {
       width: min(1120px, 90vw);
       margin: 0 auto;
+    }
+
+    /* Top Status Bar */
+    .status-banner {
+      border-bottom: 1px solid var(--border);
+      background: #050805;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-inner {
+      min-height: 42px;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .status-mail {
+      color: var(--text);
+      border-bottom: 1px solid var(--border-accent);
+      padding-bottom: 1px;
+    }
+
+    .status-mail:hover {
+      color: var(--accent);
     }
 
     /* Header */
@@ -118,7 +154,7 @@
 
     /* Hero */
     .hero {
-      padding: 112px 0 96px;
+      padding: 96px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -134,10 +170,10 @@
       align-items: center;
       gap: 10px;
       font-size: 0.78rem;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .eyebrow::before {
@@ -147,25 +183,41 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
     }
 
     h1 {
-      font-size: clamp(2.6rem, 6vw, 4.75rem);
-      line-height: 1.02;
+      font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+      line-height: 1.04;
       letter-spacing: -0.035em;
       font-weight: 650;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     h1 span {
       color: var(--accent);
     }
 
+    .start-note {
+      border-left: 2px solid var(--accent);
+      padding-left: 16px;
+      color: var(--text);
+      font-size: 0.98rem;
+      max-width: 56ch;
+      margin-bottom: 20px;
+    }
+
+    .start-note a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .hero-copy {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       color: var(--muted);
       max-width: 54ch;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .actions {
@@ -276,7 +328,7 @@
     .section-sub {
       color: var(--muted);
       font-size: 0.95rem;
-      max-width: 40ch;
+      max-width: 42ch;
     }
 
     /* Releases Grid */
@@ -457,16 +509,35 @@
     }
 
     /* Demo / Contact */
+    .contact-box {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px;
+      max-width: 780px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .mail-link {
+      color: var(--accent);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border-accent);
+      padding-bottom: 2px;
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr auto;
       gap: 14px;
-      max-width: 780px;
+      margin-top: 18px;
     }
 
     input {
       height: 46px;
-      background: var(--surface);
+      background: #000000;
       border: 1px solid var(--border);
       color: var(--text);
       padding: 0 14px;
@@ -505,6 +576,10 @@
       gap: 16px;
     }
 
+    .footer-inner a:hover {
+      color: var(--accent);
+    }
+
     @media (max-width: 960px) {
       .hero-grid,
       .split {
@@ -529,6 +604,19 @@
   </style>
 </head>
 <body>
+  <div class="status-banner">
+    <div class="container status-inner">
+      <div>
+        <span class="status-badge">Starting Landing Page · Under Construction</span>
+        <span> — Σύντομα πολλές λεπτομέρειες θα υπάρχουν στο site μας.</span>
+      </div>
+      <div>
+        <span>Playroom Contact: </span>
+        <a href="mailto:theplayroomgr@gmail.com" class="status-mail">theplayroomgr@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="container nav">
       <a href="#top" class="brand" aria-label="Sound Mirror Home">
@@ -543,11 +631,11 @@
 
       <nav class="nav-links">
         <a href="#releases">Releases</a>
-        <a href="#label">Label & Roster</a>
-        <a href="#demos">Demos</a>
+        <a href="#label">Label &amp; Roster</a>
+        <a href="#demos">Contact</a>
       </nav>
 
-      <div class="nav-tag">SM // LABEL</div>
+      <div class="nav-tag">SM // START</div>
     </div>
   </header>
 
@@ -555,14 +643,18 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">Independent Electronic & Sound Label</div>
+          <div class="eyebrow">Start · Under Construction · Sound Mirror</div>
           <h1>Reflections of <span>raw</span> signal &amp; dark space.</h1>
+          <p class="start-note">
+            Αυτή είναι η αρχική σελίδα (starting landing page) του Sound Mirror — υπό κατασκευή. Σύντομα πολλές λεπτομέρειες θα υπάρχουν στο site μας. Εάν θέλετε παραπάνω, επικοινωνήστε με το email Playroom:
+            <a href="mailto:theplayroomgr@gmail.com">theplayroomgr@gmail.com</a>.
+          </p>
           <p class="hero-copy">
             Sound Mirror Music Productions releases minimalist dub techno, modular ambient, and late-night electronics on heavyweight vinyl and lossless digital editions.
           </p>
           <div class="actions">
             <a href="#releases" class="btn btn-primary">Explore Releases</a>
-            <a href="#demos" class="btn btn-ghost">Submit a Demo</a>
+            <a href="mailto:theplayroomgr@gmail.com" class="btn btn-ghost">Email Playroom</a>
           </div>
         </div>
 
@@ -574,8 +666,8 @@
             onerror="this.style.display='none';"
           />
           <div class="hero-meta">
-            <span>Format: <strong>180g / WAV</strong></span>
-            <span>Signal: <strong>Stereo</strong></span>
+            <span>Status: <strong>Under Construction</strong></span>
+            <span>Mail: <strong>Playroom</strong></span>
           </div>
         </aside>
       </div>
@@ -722,7 +814,7 @@
               Built around clarity, restraint, and atmosphere, Sound Mirror treats every release as a cohesive acoustic object rather than disposable content.
             </p>
             <p>
-              From club-ready low end to sparse late-night textures, each pressing is curated for attentive listening on speakers and headphones alike.
+              Σύντομα πολλές λεπτομέρειες θα υπάρχουν στο site μας. Για περισσότερες πληροφορίες ή επικοινωνία μέσω Playroom, στείλτε μήνυμα στο <a href="mailto:theplayroomgr@gmail.com" class="mail-link">theplayroomgr@gmail.com</a>.
             </p>
           </div>
         </div>
@@ -733,28 +825,33 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-label">A&amp;R Desk</div>
-            <h2>Send a Demo Link</h2>
+            <div class="section-label">A&amp;R &amp; Contact</div>
+            <h2>Playroom Email &amp; Demo Link</h2>
           </div>
           <p class="section-sub">
-            Private streaming links only (SoundCloud / Bandcamp / Drive). No attachments.
+            Εάν θέλετε παραπάνω, επικοινωνήστε με το email Playroom: <a href="mailto:theplayroomgr@gmail.com" class="mail-link">theplayroomgr@gmail.com</a>
           </p>
         </div>
 
-        <form id="demoForm" class="form-grid">
-          <input type="text" id="artistInput" placeholder="Artist / Project name" required />
-          <input type="url" id="linkInput" placeholder="https://private-demo-link..." required />
-          <button type="submit" class="btn btn-primary">Queue Demo</button>
-        </form>
-        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+        <div class="contact-box">
+          <p>
+            Άμεση επικοινωνία: <a href="mailto:theplayroomgr@gmail.com" class="mail-link">theplayroomgr@gmail.com</a>
+          </p>
+          <form id="demoForm" class="form-grid">
+            <input type="text" id="artistInput" placeholder="Artist / Project name" required />
+            <input type="url" id="linkInput" placeholder="https://private-demo-link..." required />
+            <button type="submit" class="btn btn-primary">Queue Demo</button>
+          </form>
+          <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 Sound Mirror — Music Productions</span>
-      <span>Hosted on GitHub Pages</span>
+      <span>© 2026 Sound Mirror — Music Productions · Starting Landing Page (Under Construction)</span>
+      <span>Playroom: <a href="mailto:theplayroomgr@gmail.com">theplayroomgr@gmail.com</a></span>
     </div>
   </footer>
 
@@ -813,7 +910,7 @@
         e.preventDefault();
         const artist = document.getElementById("artistInput").value.trim();
         if (!artist) return;
-        formStatus.textContent = `Logged "${artist}" for A&R review (local preview state).`;
+        formStatus.textContent = `Logged "${artist}" — για περισσότερα επικοινωνήστε στο theplayroomgr@gmail.com.`;
         demoForm.reset();
       });
     })();
